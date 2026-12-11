@@ -32,7 +32,7 @@ RUN useradd -m -r appuser && \
    mkdir /app && \
    chown -R appuser /app
 
-COPY --from=builder /usr/local/lib/python3.14/site-packages/ /usr/local/lib/python3.14/site-packages/
+COPY --from=builder /usr/local/lib/python3.15/site-packages/ /usr/local/lib/python3.15/site-packages/
 COPY --from=builder /usr/local/bin/ /usr/local/bin/
 COPY --from=builder /app/locale /app/locale
 
