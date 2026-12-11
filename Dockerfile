@@ -1,5 +1,5 @@
 # Build
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 RUN apt-get -y update && \
     apt-get -y --no-install-recommends install gettext && \
@@ -22,7 +22,7 @@ COPY . /app/
 RUN django-admin compilemessages
 
 # Production
-FROM python:3.14-slim
+FROM python:3.15-slim
 LABEL maintainer="Iván Moya Ortiz <ivn.moya@proton.me>" \
       version="1.0" \
       description="Aplicación web para la gestión de préstamos (taquillas, libros, etc) en la ETSIAE-UPM" \
